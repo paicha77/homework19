@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Django ORM - Library Statistics</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .number {
+            color: #facc15;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+            background: #263449;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        tr:hover {
+            background: #29384d;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: #263449;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat-box h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box p {
+            color: #facc15;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📚 Library Statistics</h1>
+        <p>Django ORM — annotate(), aggregate(), F, Q and Functions</p>
+    </header>
+
+
+    <!-- 1 -->
+
+    <div class="card">
+
+        <h2><span class="number">01.</span> Author Book Count</h2>
+
+        <table>
+            <tr>
+                <th>Author</th>
+                <th>Books Count</th>
+            </tr>
+
+            {% for author in authors_count %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td>{{ author.book_count }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 2 -->
+
+    <div class="card">
+
+        <h2><span class="number">02.</span> Author Average Pages</h2>
+
+        <table>
+            <tr>
+                <th>Author</th>
+                <th>Average Pages</th>
+            </tr>
+
+            {% for author in authors_average %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td>{{ author.average_pages|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 3 -->
+
+    <div class="card">
+
+        <h2><span class="number">03.</span> Publisher Maximum Price</h2>
+
+        <table>
+            <tr>
+                <th>Publisher</th>
+                <th>Maximum Price</th>
+            </tr>
+
+            {% for publisher in publishers_max %}
+            <tr>
+                <td>{{ publisher.name }}</td>
+                <td>{{ publisher.max_price }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 4 -->
+
+    <div class="card">
+
+        <h2><span class="number">04.</span> Publisher Minimum Price</h2>
+
+        <table>
+            <tr>
+                <th>Publisher</th>
+                <th>Minimum Price</th>
+            </tr>
+
+            {% for publisher in publishers_min %}
+            <tr>
+                <td>{{ publisher.name }}</td>
+                <td>{{ publisher.min_price }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 5 -->
+
+    <div class="card">
+
+        <h2><span class="number">05.</span> Book Price Statistics</h2>
+
+        <div class="statistics">
+
+            <div class="stat-box">
+                <h3>Minimum Price</h3>
+                <p>{{ price_statistics.minimum }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Average Price</h3>
+                <p>{{ price_statistics.average|floatformat:2 }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Maximum Price</h3>
+                <p>{{ price_statistics.maximum }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Total Price</h3>
+                <p>{{ price_statistics.total }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 6 -->
+
+    <div class="card">
+
+        <h2><span class="number">06.</span> Book Price + 20%</h2>
+
+        <table>
+
+            <tr>
+                <th>Book</th>
+                <th>Original Price</th>
+                <th>New Price</th>
+            </tr>
+
+            {% for book in books_new_price %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.price }}</td>
+                <td>{{ book.new_price|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 7 -->
+
+    <div class="card">
+
+        <h2><span class="number">07.</span> Publisher Book Count</h2>
+
+        <table>
+
+            <tr>
+                <th>Publisher</th>
+                <th>Books Published</th>
+            </tr>
+
+            {% for publisher in publishers_count %}
+            <tr>
+                <td>{{ publisher.name }}</td>
+                <td>{{ publisher.book_count }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 8 -->
+
+    <div class="card">
+
+        <h2><span class="number">08.</span> Author Maximum Book Pages</h2>
+
+        <table>
+
+            <tr>
+                <th>Author</th>
+                <th>Maximum Pages</th>
+            </tr>
+
+            {% for author in authors_max_pages %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td>{{ author.max_pages }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- 9 -->
+
+    <div class="card">
+
+        <h2><span class="number">09.</span> Book Pages Statistics</h2>
+
+        <div class="statistics">
+
+            <div class="stat-box">
+                <h3>Total Pages</h3>
+                <p>{{ pages_statistics.total_pages }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Average Pages</h3>
+                <p>{{ pages_statistics.average_pages|floatformat:2 }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Minimum Pages</h3>
+                <p>{{ pages_statistics.minimum_pages }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Maximum Pages</h3>
+                <p>{{ pages_statistics.maximum_pages }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 10 -->
+
+    <div class="card">
+
+        <h2><span class="number">10.</span> Authors with Books Over 300 Pages</h2>
+
+        <table>
+
+            <tr>
+                <th>Author</th>
+                <th>Books Over 300 Pages</th>
+            </tr>
+
+            {% for author in authors_big_books %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td>{{ author.big_books }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="2" class="empty">
+                    No authors found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <footer>
+        Django ORM Assignment | Library Project
+    </footer>
+
+</div>
+
+</body>
+</html>
